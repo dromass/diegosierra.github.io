@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Diego Sierra Bernad — IT & Sistemas</title>
+  <meta name="description" content="Portfolio personal de Diego Sierra Bernad — Técnico IT, administración de sistemas, redes y hardware modding desde Zaragoza.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root{--bg:#F7F6F2;--bg2:#EDECEA;--ink:#0D0D0D;--ink2:#555550;--ink3:#999890;--accent:#0047FF;--accent-l:#D6E1FF;--border:#E0DED8;--ff-head:'Syne',sans-serif;--ff-body:'DM Sans',sans-serif;--ff-mono:'JetBrains Mono',monospace;--max:1100px;--r:8px}
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth;font-size:16px}
+    body{background:var(--bg);color:var(--ink);font-family:var(--ff-body);font-weight:400;line-height:1.7;overflow-x:hidden}
+    a{color:inherit;text-decoration:none}
+    img{max-width:100%;display:block}
+    ul{list-style:none}
+    nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:1.25rem 2.5rem;background:transparent;transition:background .3s,backdrop-filter .3s,border-bottom .3s}
+    nav.scrolled{background:rgba(247,246,242,.88);backdrop-filter:blur(12px);border-bottom:1px solid var(--border)}
+    .nav-logo{font-family:var(--ff-head);font-weight:700;font-size:1.05rem;letter-spacing:-.01em}
+    .nav-logo span{color:var(--accent)}
+    .nav-links{display:flex;gap:2rem;font-size:.85rem;font-weight:500;letter-spacing:.04em;text-transform:uppercase}
+    .nav-links a{color:var(--ink2);transition:color .2s}
+    .nav-links a:hover{color:var(--accent)}
+    section{max-width:var(--max);margin:0 auto;padding:7rem 2.5rem}
+    .sec-label{font-family:var(--ff-mono);font-size:.75rem;color:var(--accent);letter-spacing:.12em;text-transform:uppercase;margin-bottom:1rem;display:flex;align-items:center;gap:.6rem}
+    .sec-label::after{content:'';display:block;flex:1;max-width:60px;height:1px;background:var(--accent);opacity:.4}
+    h2.sec-title{font-family:var(--ff-head);font-size:clamp(2rem,4vw,3rem);font-weight:700;line-height:1.1;letter-spacing:-.03em;margin-bottom:3rem}
+    .divider{width:100%;height:1px;background:var(--border);max-width:var(--max);margin:0 auto}
+    #hero{min-height:100vh;display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:5rem;position:relative;overflow:hidden}
+    .hero-grid{position:absolute;inset:0;background-image:linear-gradient(var(--border) 1px,transparent 1px),linear-gradient(90deg,var(--border) 1px,transparent 1px);background-size:60px 60px;opacity:.5;pointer-events:none}
+    .hero-grid::after{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 60% 60% at 60% 40%,transparent 50%,var(--bg) 100%)}
+    .hero-tag{font-family:var(--ff-mono);font-size:.8rem;color:var(--ink3);letter-spacing:.08em;margin-bottom:1.5rem}
+    .hero-name{font-family:var(--ff-head);font-size:clamp(3rem,8vw,7.5rem);font-weight:800;line-height:.95;letter-spacing:-.04em;margin-bottom:1.5rem}
+    .hero-name em{font-style:normal;color:var(--accent)}
+    .hero-sub{font-size:clamp(1rem,2vw,1.2rem);color:var(--ink2);max-width:560px;margin-bottom:2.5rem;font-weight:300}
+    .hero-cta{display:flex;gap:1rem;flex-wrap:wrap}
+    .btn{display:inline-flex;align-items:center;gap:.5rem;padding:.75rem 1.75rem;border-radius:var(--r);font-size:.9rem;font-weight:500;transition:all .2s;cursor:pointer}
+    .btn-primary{background:var(--accent);color:#fff}
+    .btn-primary:hover{background:#0038CC}
+    .btn-outline{border:1.5px solid var(--border);color:var(--ink2);background:transparent}
+    .btn-outline:hover{border-color:var(--accent);color:var(--accent)}
+    .hero-scroll{position:absolute;bottom:2rem;right:2.5rem;display:flex;align-items:center;gap:.5rem;font-family:var(--ff-mono);font-size:.7rem;color:var(--ink3);letter-spacing:.1em;writing-mode:vertical-rl}
+    .about-grid{display:grid;grid-template-columns:1fr 360px;gap:5rem;align-items:start}
+    .about-text p{color:var(--ink2);margin-bottom:1.2rem;font-size:1.05rem}
+    .about-text p strong{color:var(--ink);font-weight:500}
+    .about-stats{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--border);border:1px solid var(--border);border-radius:var(--r);overflow:hidden}
+    .stat-box{background:var(--bg);padding:1.5rem;transition:background .2s}
+    .stat-box:hover{background:var(--bg2)}
+    .stat-num{font-family:var(--ff-head);font-size:2.2rem;font-weight:700;color:var(--accent);line-height:1}
+    .stat-label{font-size:.8rem;color:var(--ink3);margin-top:.4rem;font-family:var(--ff-mono)}
+    .skills-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}
+    .skill-category{border:1px solid var(--border);border-radius:var(--r);padding:1.5rem;background:var(--bg);transition:border-color .2s,box-shadow .2s}
+    .skill-category:hover{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-l)}
+    .skill-cat-title{font-family:var(--ff-mono);font-size:.75rem;color:var(--accent);letter-spacing:.1em;text-transform:uppercase;margin-bottom:1rem}
+    .skill-tags{display:flex;flex-wrap:wrap;gap:.5rem}
+    .tag{font-size:.8rem;padding:.3rem .75rem;border-radius:999px;background:var(--bg2);color:var(--ink2);font-family:var(--ff-mono);transition:background .2s,color .2s}
+    .tag:hover{background:var(--accent-l);color:var(--accent)}
+    .timeline{position:relative;padding-left:2rem}
+    .timeline::before{content:'';position:absolute;left:0;top:.4rem;bottom:0;width:1px;background:var(--border)}
+    .tl-item{position:relative;margin-bottom:3rem;padding-bottom:3rem;border-bottom:1px solid var(--border)}
+    .tl-item:last-child{border-bottom:none;margin-bottom:0;padding-bottom:0}
+    .tl-dot{position:absolute;left:-2.35rem;top:.35rem;width:10px;height:10px;border-radius:50%;background:var(--bg);border:2px solid var(--border);transition:border-color .2s,background .2s}
+    .tl-item:hover .tl-dot{border-color:var(--accent);background:var(--accent)}
+    .tl-meta{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:.5rem;flex-wrap:wrap;gap:.5rem}
+    .tl-company{font-family:var(--ff-head);font-size:1.2rem;font-weight:600}
+    .tl-date{font-family:var(--ff-mono);font-size:.75rem;color:var(--ink3);letter-spacing:.06em}
+    .tl-role{font-size:.9rem;color:var(--accent);margin-bottom:.75rem;font-weight:500}
+    .tl-desc{color:var(--ink2);font-size:.95rem}
+    .tl-desc ul{margin-top:.6rem;padding-left:1.1rem;list-style:disc}
+    .tl-desc ul li{margin-bottom:.3rem}
+    .projects-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1.5rem}
+    .project-card{border:1px solid var(--border);border-radius:var(--r);overflow:hidden;background:var(--bg);display:flex;flex-direction:column;transition:border-color .2s,transform .2s}
+    .project-card:hover{border-color:var(--accent);transform:translateY(-3px)}
+    .project-photo{width:100%;aspect-ratio:16/9;background:var(--bg2);border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+    .project-photo img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+    .project-photo-placeholder{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.5rem;width:100%;height:100%}
+    .photo-icon{width:44px;height:44px;border:1.5px dashed var(--border);border-radius:var(--r);display:flex;align-items:center;justify-content:center;color:var(--ink3);font-size:1.3rem}
+    .photo-hint{font-family:var(--ff-mono);font-size:.7rem;color:var(--ink3);letter-spacing:.08em}
+    .project-thumbs{display:flex;gap:6px;padding:.75rem 1.5rem;border-bottom:1px solid var(--border);overflow-x:auto}
+    .project-thumb{width:52px;height:40px;border-radius:4px;border:1.5px dashed var(--border);background:var(--bg2);flex-shrink:0;display:flex;align-items:center;justify-content:center;font-family:var(--ff-mono);font-size:.55rem;color:var(--ink3);cursor:pointer;transition:border-color .2s}
+    .project-thumb:hover{border-color:var(--accent)}
+    .project-thumb img{width:100%;height:100%;object-fit:cover;border-radius:3px}
+    .project-body{padding:1.5rem;display:flex;flex-direction:column;gap:.75rem;flex:1}
+    .project-header{display:flex;justify-content:space-between;align-items:flex-start}
+    .project-icon{font-family:var(--ff-mono);font-size:.75rem;color:var(--accent);background:var(--accent-l);padding:.3rem .6rem;border-radius:4px;letter-spacing:.06em}
+    .project-name{font-family:var(--ff-head);font-size:1.15rem;font-weight:600;line-height:1.2}
+    .project-desc{color:var(--ink2);font-size:.9rem}
+    .project-stack{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:auto}
+    .stack-tag{font-family:var(--ff-mono);font-size:.7rem;padding:.2rem .55rem;border-radius:4px;background:var(--bg2);color:var(--ink3)}
+    .goals-list{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+    .goal-item{display:flex;align-items:flex-start;gap:1rem;padding:1.25rem 1.5rem;border:1px solid var(--border);border-radius:var(--r);background:var(--bg);transition:border-color .2s}
+    .goal-item:hover{border-color:var(--accent)}
+    .goal-num{font-family:var(--ff-mono);font-size:1.1rem;font-weight:500;color:var(--accent);opacity:.35;line-height:1.5;min-width:24px}
+    .goal-text{font-size:.95rem;color:var(--ink2)}
+    .goal-text strong{color:var(--ink);font-weight:500}
+    .achievements-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}
+    .achievement-card{border:1px solid var(--border);border-radius:var(--r);padding:1.75rem;background:var(--bg);transition:all .2s}
+    .achievement-card:hover{background:var(--bg2);border-color:var(--accent)}
+    .ach-year{font-family:var(--ff-mono);font-size:.7rem;color:var(--accent);letter-spacing:.1em;margin-bottom:1rem}
+    .ach-title{font-family:var(--ff-head);font-size:1rem;font-weight:600;margin-bottom:.5rem}
+    .ach-desc{font-size:.875rem;color:var(--ink2)}
+    #contact{text-align:center;padding-top:5rem;padding-bottom:7rem}
+    .contact-headline{font-family:var(--ff-head);font-size:clamp(2.5rem,5vw,4.5rem);font-weight:800;letter-spacing:-.04em;line-height:1;margin-bottom:1.5rem}
+    .contact-sub{color:var(--ink2);max-width:480px;margin:0 auto 2.5rem}
+    .contact-links{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap}
+    .contact-chip{display:inline-flex;align-items:center;gap:.5rem;padding:.65rem 1.4rem;border:1.5px solid var(--border);border-radius:999px;font-size:.85rem;color:var(--ink2);font-family:var(--ff-mono);transition:all .2s}
+    .contact-chip:hover{border-color:var(--accent);color:var(--accent)}
+    footer{border-top:1px solid var(--border);padding:2rem 2.5rem;display:flex;justify-content:space-between;align-items:center;max-width:var(--max);margin:0 auto;font-size:.8rem;color:var(--ink3);font-family:var(--ff-mono)}
+    .reveal{opacity:0;transform:translateY(24px);transition:opacity .6s ease,transform .6s ease}
+    .reveal.visible{opacity:1;transform:none}
+    @media(max-width:900px){nav{padding:1rem 1.5rem}.nav-links{display:none}section{padding:5rem 1.5rem}.about-grid{grid-template-columns:1fr;gap:3rem}.skills-grid{grid-template-columns:1fr 1fr}.projects-grid{grid-template-columns:1fr}.goals-list{grid-template-columns:1fr}.achievements-grid{grid-template-columns:1fr 1fr}footer{flex-direction:column;gap:.5rem;text-align:center}}
+    @media(max-width:600px){.skills-grid{grid-template-columns:1fr}.achievements-grid{grid-template-columns:1fr}.about-stats{grid-template-columns:1fr 1fr}}
+  </style>
+</head>
+<body>
+
+<nav id="nav">
+  <div class="nav-logo">D<span>.</span>Sierra</div>
+  <ul class="nav-links">
+    <li><a href="#about">Sobre mí</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#experience">Experiencia</a></li>
+    <li><a href="#projects">Proyectos</a></li>
+    <li><a href="#contact">Contacto</a></li>
+  </ul>
+</nav>
+
+<section id="hero">
+  <div class="hero-grid"></div>
+  <p class="hero-tag">// Técnico IT · Sysadmin · Hardware Modder · Zaragoza, ES</p>
+  <h1 class="hero-name">Diego Sierra<br><em>Bernad.</em></h1>
+  <p class="hero-sub">Apasionado de la tecnología desde pequeño. Del hardware casero a los servidores empresariales, disfruto resolviendo problemas técnicos y haciendo que las cosas funcionen como deben.</p>
+  <div class="hero-cta">
+    <a href="#projects" class="btn btn-primary">Ver proyectos →</a>
+    <a href="#contact" class="btn btn-outline">Hablemos</a>
+  </div>
+  <span class="hero-scroll">scroll</span>
+</section>
+
+<div class="divider"></div>
+
+<section id="about">
+  <p class="sec-label">01 — sobre mí</p>
+  <h2 class="sec-title">Quién soy</h2>
+  <div class="about-grid reveal">
+    <div class="about-text">
+      <p>Soy <strong>Diego Sierra Bernad</strong>, técnico IT de Zaragoza con una pasión por la tecnología que me viene desde pequeño. Antes de saber qué era una red o un servidor, ya estaba desmontando hardware y creando mis propios mods: refrigeraciones hechas a medida, cajas impresas en 3D y sistemas operativos adaptados a mi gusto.</p>
+      <p>Esa inquietud me llevó a estudiar el <strong>Grado Superior de ASIR</strong> (Administración de Sistemas Informáticos y Redes), donde descubrí el mundo de las redes, la virtualización real, los servidores y la administración de sistemas, todo con prácticas en entornos profesionales muy distintos entre sí.</p>
+      <p>Actualmente formo parte del <strong>departamento IT de Magna</strong>, una multinacional del sector del automóvil, donde me enfrento cada día a incidencias reales, gestión de redes corporativas y todo lo que implica mantener una infraestructura IT en producción — incluyendo las impresoras, sí.</p>
+      <p>Siempre he sido el de referencia entre amigos y familia para formatear, optimizar y poner a punto equipos. Esa forma de ayudar a los demás con la tecnología sigue siendo lo que más me motiva.</p>
+    </div>
+    <div class="about-stats">
+      <div class="stat-box"><div class="stat-num">1+</div><div class="stat-label">año en el sector</div></div>
+      <div class="stat-box"><div class="stat-num">2</div><div class="stat-label">empresas en prácticas</div></div>
+      <div class="stat-box"><div class="stat-num">5+</div><div class="stat-label">mods de hardware</div></div>
+      <div class="stat-box"><div class="stat-num">∞</div><div class="stat-label">ganas de aprender</div></div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<section id="skills">
+  <p class="sec-label">02 — habilidades</p>
+  <h2 class="sec-title">Tech stack</h2>
+  <div class="skills-grid reveal">
+    <div class="skill-category">
+      <p class="skill-cat-title">Sistemas & Redes</p>
+      <div class="skill-tags">
+        <span class="tag">Windows Server</span><span class="tag">Linux</span><span class="tag">Active Directory</span><span class="tag">TCP/IP</span><span class="tag">Switches</span><span class="tag">Routers</span><span class="tag">VLANs</span><span class="tag">VPN</span>
+      </div>
+    </div>
+    <div class="skill-category">
+      <p class="skill-cat-title">Virtualización</p>
+      <div class="skill-tags">
+        <span class="tag">VMware</span><span class="tag">Hyper-V</span><span class="tag">VirtualBox</span><span class="tag">Clusters HA</span><span class="tag">Backup & Recovery</span><span class="tag">Servidores físicos</span>
+      </div>
+    </div>
+    <div class="skill-category">
+      <p class="skill-cat-title">Hardware & Otros</p>
+      <div class="skill-tags">
+        <span class="tag">Diagnóstico HW</span><span class="tag">BIOS / UEFI mod</span><span class="tag">Impresión 3D</span><span class="tag">Hardware modding</span><span class="tag">Ciberseguridad</span><span class="tag">Soporte técnico</span><span class="tag">SteamOS</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<section id="experience">
+  <p class="sec-label">03 — experiencia</p>
+  <h2 class="sec-title">Trayectoria</h2>
+  <div class="timeline">
+
+    <div class="tl-item reveal">
+      <div class="tl-dot"></div>
+      <div class="tl-meta">
+        <span class="tl-company">Magna International</span>
+        <span class="tl-date">2024 — presente</span>
+      </div>
+      <p class="tl-role">Técnico IT — FP Dual (2.º ASIR) · Multinacional del automóvil</p>
+      <p class="tl-desc">Incorporado al departamento IT de una planta de Magna en Zaragoza como parte de la FP Dual. Al principio iba perdido, pero en pocas semanas me solté y empecé a dar lo que podía de verdad.<ul><li>Gestión y resolución de incidencias del usuario final día a día.</li><li>Atención a problemas graves con potencial impacto en líneas de producción.</li><li>Ampliación de conocimientos en ciberseguridad y gestión de redes corporativas.</li><li>Administración de equipos de usuarios y activos IT de la planta.</li><li>Y sí, también impresoras — todo el mundo cree que los informáticos las dominamos, pero nadie nace sabiendo.</li></ul></p>
+    </div>
+
+    <div class="tl-item reveal">
+      <div class="tl-dot"></div>
+      <div class="tl-meta">
+        <span class="tl-company">SolucionesDS</span>
+        <span class="tl-date">2023 — prácticas 1.º ASIR</span>
+      </div>
+      <p class="tl-role">Técnico en prácticas · Un mes muy intenso</p>
+      <p class="tl-desc">Primer contacto con infraestructura IT empresarial real, muy distinto al laboratorio del instituto. Aprendizaje acelerado.<ul><li>Virtualización profesional aplicada al mundo real — nada que ver con VirtualBox.</li><li>Creación y despliegue de clusters para alta disponibilidad y protección de datos.</li><li>Configuración y acceso a servidores físicos, gestión y ajuste remoto.</li><li>Por fin entendí de verdad cómo funciona una red corporativa.</li></ul></p>
+    </div>
+
+    <div class="tl-item reveal">
+      <div class="tl-dot"></div>
+      <div class="tl-meta">
+        <span class="tl-company">Entorno personal / Informal</span>
+        <span class="tl-date">Desde siempre</span>
+      </div>
+      <p class="tl-role">Soporte técnico · Amigos, familia y conocidos</p>
+      <p class="tl-desc">Antes de pisar ninguna empresa ya era el técnico de referencia de mi entorno. Formateos, instalaciones, optimización de equipos y resolución de todo tipo de problemas. Mi primera escuela de soporte técnico real.</p>
+    </div>
+
+    <div class="tl-item reveal">
+      <div class="tl-dot"></div>
+      <div class="tl-meta">
+        <span class="tl-company">Centro formativo</span>
+        <span class="tl-date">2022 — presente</span>
+      </div>
+      <p class="tl-role">CFGS ASIR — Administración de Sistemas Informáticos y Redes</p>
+      <p class="tl-desc">Tras el bachiller, decidí apostar por la FP en lugar de la universidad. Una decisión consciente y acertada: aprendí redes desde cero, administración de servidores, bases de datos, webs y mucho más. La FP Dual en segundo año me permitió aplicar todo en producción real desde el primer día.</p>
+    </div>
+
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<section id="projects">
+  <p class="sec-label">04 — proyectos</p>
+  <h2 class="sec-title">Lo que he construido</h2>
+  <div class="projects-grid">
+
+    <div class="project-card reveal">
+      <div class="project-photo">
+        <!-- Para añadir foto: elimina el bloque .project-photo-placeholder
+             y pon: <img src="fotos/ps5-mod.jpg" alt="PS5 mod personalizado"> -->
+        <div class="project-photo-placeholder">
+          <div class="photo-icon">⬡</div>
+          <p class="photo-hint">// foto principal del proyecto</p>
+        </div>
+      </div>
+      <div class="project-thumbs">
+        <!-- Para añadir miniaturas: <div class="project-thumb"><img src="fotos/ps5-2.jpg" alt=""></div> -->
+        <div class="project-thumb">foto 1</div>
+        <div class="project-thumb">foto 2</div>
+        <div class="project-thumb">foto 3</div>
+        <div class="project-thumb">foto 4</div>
+      </div>
+      <div class="project-body">
+        <div class="project-header"><span class="project-icon">MOD_01</span></div>
+        <h3 class="project-name">PS5 con Refrigeración Custom</h3>
+        <p class="project-desc">Sistema de refrigeración modificado con 2 ventiladores de alto rendimiento, adaptador diseñado e impreso en 3D para integrarlos, caja de formato abierto fabricada a medida e instalación de SteamOS para convertirla en una consola/PC híbrida.</p>
+        <div class="project-stack">
+          <span class="stack-tag">Impresión 3D</span><span class="stack-tag">Diseño térmico</span><span class="stack-tag">SteamOS</span><span class="stack-tag">Linux</span><span class="stack-tag">Modding</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="project-card reveal">
+      <div class="project-photo">
+        <div class="project-photo-placeholder">
+          <div class="photo-icon">⬡</div>
+          <p class="photo-hint">// foto principal del proyecto</p>
+        </div>
+      </div>
+      <div class="project-thumbs">
+        <div class="project-thumb">foto 1</div>
+        <div class="project-thumb">foto 2</div>
+        <div class="project-thumb">foto 3</div>
+      </div>
+      <div class="project-body">
+        <div class="project-header"><span class="project-icon">MOD_02</span></div>
+        <h3 class="project-name">PS2 Convertida en Mini PC</h3>
+        <p class="project-desc">Mod que transforma la carcasa original de una PlayStation 2 en un mini PC completamente funcional. Modificación de la refrigeración interior para adaptarla al nuevo hardware, manteniendo el diseño exterior icónico de la consola.</p>
+        <div class="project-stack">
+          <span class="stack-tag">Hardware modding</span><span class="stack-tag">Refrigeración custom</span><span class="stack-tag">Mini PC</span><span class="stack-tag">Cableado</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="project-card reveal">
+      <div class="project-photo">
+        <div class="project-photo-placeholder">
+          <div class="photo-icon">⬡</div>
+          <p class="photo-hint">// foto principal del proyecto</p>
+        </div>
+      </div>
+      <div class="project-thumbs">
+        <div class="project-thumb">foto 1</div>
+        <div class="project-thumb">foto 2</div>
+        <div class="project-thumb">foto 3</div>
+      </div>
+      <div class="project-body">
+        <div class="project-header"><span class="project-icon">MOD_03</span></div>
+        <h3 class="project-name">CPU de Portátil en Sobremesa (BIOS Mod)</h3>
+        <p class="project-desc">Instalación de un procesador de portátil en una placa de sobremesa usando un adaptador de pines. El reto: extraer la BIOS con un programador físico, crear una BIOS personalizada con los microcodigos necesarios y flashearla para que el sistema arranque y funcione correctamente.</p>
+        <div class="project-stack">
+          <span class="stack-tag">BIOS modding</span><span class="stack-tag">Programador SPI</span><span class="stack-tag">Microcodigos CPU</span><span class="stack-tag">Adaptador de pines</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="project-card reveal">
+      <div class="project-photo">
+        <div class="project-photo-placeholder">
+          <div class="photo-icon">⬡</div>
+          <p class="photo-hint">// próximo proyecto</p>
+        </div>
+      </div>
+      <div class="project-thumbs">
+        <div class="project-thumb">foto 1</div>
+      </div>
+      <div class="project-body">
+        <div class="project-header"><span class="project-icon">PRÓXIMO</span></div>
+        <h3 class="project-name">Tu próximo proyecto</h3>
+        <p class="project-desc">¿Qué estás construyendo ahora? Añade aquí tu siguiente proyecto: un servidor casero, una automatización, otro mod... Lo que sea.</p>
+        <div class="project-stack"><span class="stack-tag">en proceso</span></div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<section id="goals">
+  <p class="sec-label">05 — objetivos</p>
+  <h2 class="sec-title">Hacia dónde voy</h2>
+  <div class="goals-list">
+    <div class="goal-item reveal">
+      <span class="goal-num">01</span>
+      <p class="goal-text"><strong>Consolidarme en IT empresarial</strong> — seguir creciendo en entornos de producción reales, ganando experiencia en infraestructura, redes y sistemas a mayor escala.</p>
+    </div>
+    <div class="goal-item reveal">
+      <span class="goal-num">02</span>
+      <p class="goal-text"><strong>Profundizar en ciberseguridad</strong> — una de las áreas que más me ha enganchado en Magna. Quiero ir más allá del nivel básico y entender cómo se defiende una red corporativa de verdad.</p>
+    </div>
+    <div class="goal-item reveal">
+      <span class="goal-num">03</span>
+      <p class="goal-text"><strong>Certificaciones reconocidas</strong> — obtener certificaciones en redes y sistemas (CompTIA, Cisco, Microsoft...) que respalden mi conocimiento técnico con algo oficial.</p>
+    </div>
+    <div class="goal-item reveal">
+      <span class="goal-num">04</span>
+      <p class="goal-text"><strong>Seguir haciendo mods</strong> — no dejar de experimentar con hardware. Los proyectos personales son donde más aprendo y donde más disfruto.</p>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<section id="achievements">
+  <p class="sec-label">06 — logros</p>
+  <h2 class="sec-title">Hitos destacados</h2>
+  <div class="achievements-grid">
+    <div class="achievement-card reveal">
+      <p class="ach-year">2024</p>
+      <h3 class="ach-title">Integración en Magna IT</h3>
+      <p class="ach-desc">Incorporado al departamento IT de una multinacional del automóvil vía FP Dual, resolviendo incidencias reales y problemas con impacto en producción.</p>
+    </div>
+    <div class="achievement-card reveal">
+      <p class="ach-year">2024</p>
+      <h3 class="ach-title">PS5 con refrigeración custom</h3>
+      <p class="ach-desc">Mod completo: 2 ventiladores, adaptador impreso en 3D, caja de formato abierto y SteamOS instalado y funcionando a diario.</p>
+    </div>
+    <div class="achievement-card reveal">
+      <p class="ach-year">2023</p>
+      <h3 class="ach-title">Prácticas en SolucionesDS</h3>
+      <p class="ach-desc">Primer contacto con infraestructura empresarial real: clusters, virtualización profesional y redes corporativas en un mes muy intenso.</p>
+    </div>
+    <div class="achievement-card reveal">
+      <p class="ach-year">2023</p>
+      <h3 class="ach-title">BIOS Mod con programador físico</h3>
+      <p class="ach-desc">Extracción, modificación y flasheo de BIOS para hacer funcionar una CPU de portátil en una placa de sobremesa con adaptador de pines.</p>
+    </div>
+    <div class="achievement-card reveal">
+      <p class="ach-year">2022</p>
+      <h3 class="ach-title">Inicio del CFGS ASIR</h3>
+      <p class="ach-desc">Apuesta consciente por la FP frente a la universidad — una decisión que resultó ser la correcta para mi perfil y objetivos profesionales.</p>
+    </div>
+    <div class="achievement-card reveal">
+      <p class="ach-year">Siempre</p>
+      <h3 class="ach-title">El técnico del barrio</h3>
+      <p class="ach-desc">Años formatando, optimizando y poniendo a punto equipos para amigos y familia. La primera escuela de soporte técnico real.</p>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<section id="contact">
+  <p class="sec-label" style="justify-content:center">07 — contacto</p>
+  <h2 class="contact-headline">¿Hablamos?</h2>
+  <p class="contact-sub">Abierto a nuevas oportunidades, proyectos técnicos y colaboraciones. Escríbeme sin miedo.</p>
+  <div class="contact-links">
+    <a href="mailto:tu@email.com" class="contact-chip">✉ tu@email.com</a>
+    <a href="https://linkedin.com/in/diego-sierra-bernad" target="_blank" class="contact-chip">in LinkedIn</a>
+    <a href="https://github.com/tu-usuario" target="_blank" class="contact-chip">⌥ GitHub</a>
+  </div>
+</section>
+
+<footer>
+  <span>© 2025 Diego Sierra Bernad · Zaragoza</span>
+  <span>Hecho con HTML · Alojado en GitHub Pages</span>
+</footer>
+
+<script>
+  const nav=document.getElementById('nav');
+  window.addEventListener('scroll',()=>{nav.classList.toggle('scrolled',window.scrollY>60)});
+  const reveals=document.querySelectorAll('.reveal');
+  const observer=new IntersectionObserver((entries)=>{entries.forEach((entry,i)=>{if(entry.isIntersecting){setTimeout(()=>entry.target.classList.add('visible'),i*80);observer.unobserve(entry.target)}})},{threshold:0.1});
+  reveals.forEach(el=>observer.observe(el));
+</script>
+
+</body>
+</html>
